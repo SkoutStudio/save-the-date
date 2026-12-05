@@ -46,9 +46,11 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
 .cover .tint{position:absolute;inset:0;background:linear-gradient(160deg,#9db8ea,#2346a8 75%);mix-blend-mode:multiply}
 .cover .glow{position:absolute;inset:0;background:radial-gradient(80% 60% at 30% 15%,rgba(247,234,208,.3),transparent 60%);mix-blend-mode:screen}
 .cover .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,26,0) 45%,rgba(6,11,26,.85))}
-.cover .txt{position:absolute;left:0;right:0;bottom:7%;text-align:center}
+.cover .txt{position:absolute;left:0;right:0;bottom:6%;text-align:center}
 .cover .sd{font:italic 500 clamp(40px,12vw,58px)/1 "EB Garamond",serif}
-.cover .dt{margin-top:6px;font:500 clamp(18px,5vw,22px) "EB Garamond",serif;letter-spacing:.06em}
+.cover .dt{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font:600 clamp(30px,8.4vw,46px)/1 "EB Garamond",serif;letter-spacing:.08em;filter:drop-shadow(0 2px 10px rgba(6,11,26,.6))}
+.cover .dt::before,.cover .dt::after{content:"";width:clamp(18px,6vw,40px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.cover .dt::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .cover .badge{position:absolute;top:14px;left:14px;font-size:13px;font-weight:700;color:#0b1630;background:linear-gradient(100deg,#f7ead0,#d6b57e);padding:5px 11px;border-radius:999px}
 .playing .cover{transform:scale(1.015);box-shadow:0 30px 70px -18px rgba(42,84,168,.8),0 0 0 1px rgba(230,207,159,.5)}
 .spr{position:absolute;pointer-events:none;width:44%;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
@@ -122,16 +124,11 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
 .album b{display:block;font-size:15px}
 .album span{font-size:14px;color:var(--soft)}
 .foot{margin-top:34px;text-align:center;font:italic 400 20px "EB Garamond",serif;color:var(--soft)}
-.song{margin-top:16px;display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:rgba(14,23,48,.6)}
-.song .ic{flex:none;width:44px;height:44px;border-radius:10px;background:linear-gradient(140deg,#2a54a8,#0f2252);display:grid;place-items:center}
-.song .ic svg{width:22px;height:22px;fill:var(--gold)}
-.song .tx{flex:1}.song .tx small{display:block;font-size:13px;color:var(--soft)}.song .tx b{font-size:16px}
-@media(max-width:480px){.song{flex-wrap:wrap}@media(prefers-reduced-motion:reduce){.playing .eq i{animation:none;height:10px}.cover{transition:none}}
-</style>
+@media(max-width:480px){</style>
 </head>
 <body>
 <main class="wrap" id="app">
-  <div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>Το τραγούδι μας: <b>Marry You</b></span><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+  <div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
 
   <div style="position:relative">
     <svg class="spr a" viewBox="0 0 200 200" aria-hidden="true"></svg>
@@ -140,7 +137,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
       <img src="cover.jpg" alt="Ο Γιάννης και η Άννα στην παραλία">
       <div class="tint"></div><div class="glow"></div><div class="fade"></div>
       <span class="badge">Νέα κυκλοφορία</span>
-      <figcaption class="txt"><div class="sd gold">Save the date</div><div class="dt gold">01 · 10 · 2027</div></figcaption>
+      <figcaption class="txt"><div class="sd gold">Save the date</div><div class="dt"><span class="gold">01 · 10 · 2027</span></div></figcaption>
     </figure>
   </div>
 
@@ -172,10 +169,6 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
     <div><a class="btn sec" id="gcal" target="_blank" rel="noopener">Google</a><a class="btn sec" href="save-the-date.ics" download="save-the-date.ics">iPhone / Apple</a></div>
   </div>
 
-  <div class="song">
-    <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13a3 3 0 1 1-2-2.8V7.3L11 8.7V18a3 3 0 1 1-2-2.8z"/></svg></div>
-    <div class="tx"><small>Το τραγούδι μας</small><b>Marry You</b></div>
-  </div>
   
   <section class="lyrics" aria-label="Στίχοι">
     <h2>Στίχοι <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></h2>
