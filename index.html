@@ -154,7 +154,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
     <span class="gap" aria-hidden="true"></span>
     <button type="button" id="prev" aria-label="Από την αρχή"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
     <button class="play" id="play" type="button" aria-label="Αναπαραγωγή"><svg viewBox="0 0 24 24" id="pi"><path d="M8 5v14l11-7z"/></svg></button>
-    <button type="button" data-msg="Το επόμενο κομμάτι κυκλοφορεί με την πρόσκληση" aria-label="Επόμενο"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <button type="button" data-msg="Το επόμενο κομμάτι παίζει live, 1 Οκτωβρίου 2027!" aria-label="Επόμενο"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
     <button class="ol" type="button" id="rep" aria-label="Επανάληψη" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 12V9a3 3 0 0 1 3-3h12l-3-3M20 12v3a3 3 0 0 1-3 3H5l3 3"/></svg></button>
   </div>
 
@@ -190,7 +190,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
       <div><b id="d">–</b><span>μέρες</span></div><div><b id="h">–</b><span>ώρες</span></div>
       <div><b id="m">–</b><span>λεπτά</span></div><div><b id="s">–</b><span>δευτ.</span></div>
     </div>
-    <div class="album"><div class="q">?</div><div><b>Το πλήρες άλμπουμ</b><span>Η πρόσκληση έρχεται σύντομα. Μέχρι τότε, κράτα τη μέρα ελεύθερη.</span></div></div>
+    <div class="album"><div class="q">?</div><div><b>Το πλήρες άλμπουμ</b><span>Τα υπόλοιπα κομμάτια θα τα γράψουμε όλοι μαζί, την 1η Οκτωβρίου 2027 στην Κατερίνη.</span></div></div>
   </section>
 
   <p class="foot">με αγάπη, Γιάννης & Άννα</p>
@@ -262,7 +262,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
   }
 
   // calendar "pre-save"
-  const cal = new URLSearchParams({ action: 'TEMPLATE', text: 'Γάμος Γιάννη & Άννας', dates: '20271001/20271002', location: 'Κατερίνη', details: 'Save the date! Η πρόσκληση ακολουθεί.' });
+  const cal = new URLSearchParams({ action: 'TEMPLATE', text: 'Γάμος Γιάννη & Άννας', dates: '20271001/20271002', location: 'Κατερίνη', details: 'Save the date! Γιάννης & Άννα' });
   $('gcal').href = 'https://calendar.google.com/calendar/render?' + cal.toString();
   $('cal').addEventListener('click', () => { const m = $('calm'); m.hidden = !m.hidden; $('cal').setAttribute('aria-expanded', String(!m.hidden)); });
 
