@@ -100,6 +100,15 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
 .hb{position:fixed;pointer-events:none;z-index:50;font-size:22px;color:var(--gold);animation:hb 1.4s ease-out forwards}
 @keyframes hb{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-160px) scale(1.2) rotate(var(--r))}}
 @media(prefers-reduced-motion:reduce){.hb{display:none}}
+/* gentle nudges so guests discover the buttons */
+.heart{border-radius:50%}
+.ctrl .play{position:relative}
+.ctrl .play.nudge::before,.ctrl .play.nudge::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);animation:ring 2s ease-out infinite;pointer-events:none}
+.ctrl .play.nudge::after{animation-delay:1s}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.hint{animation:hint 1.3s ease-in-out 2}
+@keyframes hint{0%,100%{box-shadow:0 0 0 0 rgba(230,207,159,0)}50%{box-shadow:0 0 0 6px rgba(230,207,159,.22),0 0 22px 4px rgba(230,207,159,.55)}}
+@media(prefers-reduced-motion:reduce){.ctrl .play.nudge::before,.ctrl .play.nudge::after{animation:none;opacity:0}.hint{animation:none}}
 .toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:#14203f;border:1px solid var(--line);color:var(--cream);padding:12px 18px;border-radius:14px;font-size:15px;transition:.35s;max-width:90vw;text-align:center;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -309,6 +318,17 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
     b.classList.toggle('on', audio.loop); b.setAttribute('aria-pressed', String(audio.loop));
     toast(audio.loop ? 'Επανάληψη; Μία φορά, για πάντα' : 'Χωρίς επανάληψη');
   });
+  // after a few seconds, the buttons light up one by one so guests know they can tap them
+  const used = new Set();
+  const HINTS = ['heart', 'prev', 'next', 'rep', 'cal', 'copy'].map(id => id === 'next' ? document.querySelector('[aria-label="Επόμενο"]') : $(id));
+  HINTS.concat($('play')).forEach(b => b.addEventListener('click', () => { used.add(b); b.classList.remove('hint', 'nudge'); }));
+  const wave = () => HINTS.filter(b => !used.has(b)).forEach((b, i) => setTimeout(() => {
+    b.classList.remove('hint'); void b.offsetWidth; b.classList.add('hint');
+  }, i * 450));
+  HINTS.forEach(b => b.addEventListener('animationend', e => { if (e.animationName === 'hint') b.classList.remove('hint'); }));
+  setTimeout(() => { if (!playing && !used.has($('play'))) $('play').classList.add('nudge'); wave(); }, 3000);
+  let rounds = 0; const again = setInterval(() => { if (++rounds > 3) return clearInterval(again); wave(); }, 12000);
+
   $('play').addEventListener('click', () => {
     if (audio.paused) audio.play().catch(() => toast('Δεν ήταν δυνατή η αναπαραγωγή'));
     else audio.pause();
