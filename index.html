@@ -246,8 +246,8 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
   if ('mediaSession' in navigator) {
     const base = new URL('.', location.href).href;
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: 'Marry You', artist: 'Γιάννης & Άννα', album: 'Save the date · 01.10.2027',
-      artwork: [{ src: base + 'apple-touch-icon.png', sizes: '180x180', type: 'image/png' }, { src: base + 'artwork.jpg', sizes: '512x512', type: 'image/jpeg' }]
+      title: 'Save the date · 01.10.27', artist: 'Γιάννης & Άννα · Marry You', album: 'Κατερίνη',
+      artwork: [{ src: base + 'artwork.jpg', sizes: '512x512', type: 'image/jpeg' }]
     });
     navigator.mediaSession.setActionHandler('play', () => audio.play());
     navigator.mediaSession.setActionHandler('pause', () => audio.pause());
