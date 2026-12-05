@@ -272,7 +272,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
   let playing = false, cur = -1;
   const setLine = i => { if (i === cur) return; cur = i; lines.forEach((l, k) => l.classList.toggle('on', k === i)); };
   // [second, line]: line follows the song's sections (intro, verses, choruses, outro)
-  const CUES = [[0,0],[13,1],[27,2],[40,0],[59,1],[78,3],[92,4],[106,0],[120,1],[133,2],[145,3],[160,4],[174,3],[188,4],[200,0]];
+  const CUES = [[0,0],[7,1],[14,2],[27,0],[46,1],[65,3],[79,4],[93,0],[107,1],[120,2],[132,3],[147,4],[161,3],[175,4],[187,0]];
   function syncLyrics(t) { let i = 0; for (const [s, l] of CUES) if (t >= s) i = l; setLine(i); }
   function setPlaying(on) {
     if (on === playing) return;
