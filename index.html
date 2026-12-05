@@ -48,7 +48,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
 .cover .fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,26,0) 45%,rgba(6,11,26,.85))}
 .cover .txt{position:absolute;left:0;right:0;bottom:6%;text-align:center}
 .cover .sd{font:italic 500 clamp(40px,12vw,58px)/1 "EB Garamond",serif}
-.cover .dt{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font:600 clamp(30px,8.4vw,46px)/1 "EB Garamond",serif;letter-spacing:.08em;filter:drop-shadow(0 2px 10px rgba(6,11,26,.6))}
+.cover .dt{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;font:600 clamp(20px,5.6vw,24px)/1 "EB Garamond",serif;letter-spacing:.08em;filter:drop-shadow(0 2px 10px rgba(6,11,26,.6))}
 .cover .dt::before,.cover .dt::after{content:"";width:clamp(18px,6vw,40px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .cover .dt::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .cover .badge{position:absolute;top:14px;left:14px;font-size:13px;font-weight:700;color:#0b1630;background:linear-gradient(100deg,#f7ead0,#d6b57e);padding:5px 11px;border-radius:999px}
@@ -255,7 +255,7 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
   if ('mediaSession' in navigator) {
     const base = new URL('.', location.href).href;
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: 'Save the date · 01.10.27', artist: 'Γιάννης & Άννα · Marry You', album: 'Κατερίνη',
+      title: 'Save the date · 01.10.27', artist: 'Γιάννης & Άννα', album: 'Κατερίνη',
       artwork: [{ src: base + 'artwork.jpg', sizes: '512x512', type: 'image/jpeg' }]
     });
     navigator.mediaSession.setActionHandler('play', () => audio.play());
