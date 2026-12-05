@@ -324,10 +324,10 @@ box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(230,207,159,.28);tran
   HINTS.concat($('play')).forEach(b => b.addEventListener('click', () => { used.add(b); b.classList.remove('hint', 'nudge'); }));
   const wave = () => HINTS.filter(b => !used.has(b)).forEach((b, i) => setTimeout(() => {
     b.classList.remove('hint'); void b.offsetWidth; b.classList.add('hint');
-  }, i * 450));
+  }, i * 1200));
   HINTS.forEach(b => b.addEventListener('animationend', e => { if (e.animationName === 'hint') b.classList.remove('hint'); }));
-  setTimeout(() => { if (!playing && !used.has($('play'))) $('play').classList.add('nudge'); wave(); }, 3000);
-  let rounds = 0; const again = setInterval(() => { if (++rounds > 3) return clearInterval(again); wave(); }, 12000);
+  setTimeout(() => { if (!playing && !used.has($('play'))) $('play').classList.add('nudge'); wave(); }, 5000);
+  let rounds = 0; const again = setInterval(() => { if (++rounds > 3) return clearInterval(again); wave(); }, 16000);
 
   $('play').addEventListener('click', () => {
     if (audio.paused) audio.play().catch(() => toast('Δεν ήταν δυνατή η αναπαραγωγή'));
