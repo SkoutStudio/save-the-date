@@ -4,13 +4,13 @@ PRODID:-//Giannis & Anna//Save the date//EL
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:save-the-date-giannis-anna-20271001@skoutstudio.github.io
+UID:save-the-date-giannis-anna-20271001@giannisannawedding.com
 DTSTAMP:20261205T000000Z
 DTSTART;VALUE=DATE:20271001
 DTEND;VALUE=DATE:20271002
 SUMMARY:Γάμος Γιάννη & Άννας
 LOCATION:Κατερίνη
-DESCRIPTION:Save the date! Γιάννης & Άννα\nhttps://skoutstudio.github.io/save-the-date/
-URL:https://skoutstudio.github.io/save-the-date/
+DESCRIPTION:Save the date! Γιάννης & Άννα\nhttps://giannisannawedding.com/
+URL:https://giannisannawedding.com/
 END:VEVENT
 END:VCALENDAR
