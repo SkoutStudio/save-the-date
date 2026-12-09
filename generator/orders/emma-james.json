@@ -1,7 +1,10 @@
 {
   "slug": "emma-james",
   "lang": "en",
-  "names": ["Emma", "James"],
+  "names": [
+    "Emma",
+    "James"
+  ],
   "date": "2027-09-18",
   "place": "Santorini",
   "place_phrase": "in Santorini",
@@ -11,5 +14,6 @@
   "song": "../music/waltz-g.mp3",
   "cue_step": 7.83,
   "start": "2026-12-09",
-  "sample": true
+  "sample": true,
+  "version": 2
 }
