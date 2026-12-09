@@ -1,14 +1,14 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Save the Song//Demo//EL
+PRODID:-//Save the Song//Skout Studio//EL
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
-UID:demo-maria-nikos-20270612@giannisannawedding.com
-DTSTAMP:20261209T000000Z
+UID:maria-nikos-20270612@savethesong
+DTSTAMP:20261209T100018Z
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270613
-SUMMARY:Γάμος Μαρίας & Νίκου
+SUMMARY:Γάμος · Μαρία & Νίκος
 LOCATION:Ναύπλιο
 DESCRIPTION:Save the date! Μαρία & Νίκος\nhttps://giannisannawedding.com/samples/maria-nikos/
 URL:https://giannisannawedding.com/samples/maria-nikos/
